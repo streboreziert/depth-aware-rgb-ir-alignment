@@ -1,6 +1,0 @@
-numpy
-opencv-python
-matplotlib
-scipy
-pillow
-imageio

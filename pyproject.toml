@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depth-aware-rgb-ir-alignment"
+version = "1.1.0"
+description = "Depth aware alignment of RGB and infrared images with a time of flight camera"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Roberts Treize" }]
+dependencies = ["matplotlib", "numpy", "opencv-python", "pillow", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["alignment"]
+
+[tool.ruff]
+line-length = 120
+src = [".", "scripts"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP", "W"]
