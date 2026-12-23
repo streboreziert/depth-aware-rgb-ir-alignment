@@ -4,8 +4,7 @@ IEEE ICNSC 2025 · Oulu · EDI
 
 **Idea:** a homography between cheap cameras is not one matrix — each element of H is linear in ToF depth. Calibrate at two distances, interpolate per pixel, warp IR onto RGB.
 
-Paper: [doi:10.1109/icnsc66229.2025.00078](https://doi.org/10.1109/icnsc66229.2025.00078)  
-Playground: [homo-quad](https://github.com/streboreziert/homo-quad) · [lab](https://robertstreize.com/lab.html#homo)
+Paper: [doi:10.1109/icnsc66229.2025.00078](https://doi.org/10.1109/icnsc66229.2025.00078)
 
 ```bash
 pip install -r requirements.txt
@@ -73,7 +72,7 @@ python find_chessboard_corners.py
 ```
 or
 ```bash
-python find_chessboard_using_adaptive_treshold.py
+python find_chessbaord_using_adaptive_treshold.py
 ```
 
 These scripts will output text or `.npy` files containing the 2D corner coordinates for each image. Make sure that corners are detected consistently across all depths and all cameras. These corner files will be used to calculate homographies.
@@ -154,7 +153,7 @@ This script overlays the warped RGB and IR chessboard corners onto the ToF frame
 To align IR to RGB using per-pixel depth from a `.ply` file:
 
 ```bash
-python depth-Aware_ir_rgb_tof_Alignment.py
+python depth-aware_ir_rgb_tof_alignment.py
 ```
 
 This script performs the full transformation pipeline:
@@ -205,7 +204,7 @@ Follow this complete pipeline to achieve accurate depth-aware spatial alignment 
 
 ## Script explanations 
 
-### convert_IR.py
+### convert_ir.py
 Converts a 16-bit infrared image (ir.tif) to 8-bit (ir_8bit.tif) for easier display and processing.
 - Reads the IR image as 16-bit grayscale.
 - Normalizes values to 0–255.
@@ -376,7 +375,7 @@ It performs the following steps:
 
 This tool is useful for verifying the position and shape of circular calibration objects in RGB frames.
 
-### detect_ir_image_circle.py
+### detect_ir_circle.py
 
 This script processes a grayscale IR image to identify the main thermal region and analyze its shape characteristics.
 
